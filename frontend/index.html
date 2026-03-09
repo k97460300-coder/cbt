@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT + AI 해설 플랫폼</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> CBT + AI Platform</h1>
+            <p>기사자격증 스마트 학습 플랫폼</p>
+        </header>
+
+        <div id="loading" style="text-align: center; color: var(--text-secondary);">
+            <div class="spinner" style="margin: 0 auto 1rem auto; width: 40px; height: 40px;"></div>
+            <p>기출문제 데이터를 불러오는 중입니다...</p>
+        </div>
+
+        <div id="quizApp" class="hidden">
+            <div class="question-container">
+                <div class="question-header">
+                    <span class="question-number" id="qNumberLabel">문제 1/100</span>
+                </div>
+                <div class="question-text" id="qTextLabel">문제 내용이 여기에 표시됩니다.</div>
+                
+                <div class="options" id="optionsContainer">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+
+            <!-- AI Explanation Block -->
+            <div id="aiExplanationBlock" class="hidden ai-explanation">
+                <div class="ai-header">
+                    <i class="fas fa-robot"></i> ✨ Gemini AI 해설
+                </div>
+                <div class="ai-content" id="aiContentText">
+                    해설을 불러오는 중입니다...
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-secondary" id="btnPrev"><i class="fas fa-chevron-left"></i> 이전</button>
+                <button class="btn btn-ai btn-primary hidden" id="btnAI"><i class="fas fa-magic"></i> AI 해설보기</button>
+                <button class="btn btn-secondary" id="btnNext">다음 <i class="fas fa-chevron-right"></i></button>
+            </div>
+            
+            <div style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.85rem;">
+                <span id="scoreLabel">점수: 0</span> | <span id="modeLabel">연습 모드</span>
+            </div>
+        </div>
+    <!-- MathJax 구성 (수식 및 화학식 기호 렌더링) -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
