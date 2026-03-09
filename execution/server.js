@@ -16,11 +16,11 @@ app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 // JSON 로드
 let questionsData = [];
-const dataPath = path.join(__dirname, '..', '.tmp', 'questions.json');
+const dataPath = path.join(process.cwd(), 'data', 'questions.json');
 if (fs.existsSync(dataPath)) {
     questionsData = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 } else {
-    console.warn("⚠️ 기출문제 파일(.tmp/questions.json)이 없습니다.");
+    console.warn("⚠️ 기출문제 파일(data/questions.json)이 없습니다.");
 }
 
 // 1. 전체 문제 제공 엔드포인트
@@ -48,9 +48,14 @@ app.get('/api/explain', async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-    console.log(`========================================`);
-    console.log(`🚀 CBT + AI 플랫폼 개발 서버 가동!!`);
-    console.log(`👉 http://localhost:${PORT}`);
-    console.log(`========================================`);
-});
+// Vercel 환경에서는 listen을 호출하지 않고 app을 내보냅니다.
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`========================================`);
+        console.log(`🚀 CBT + AI 플랫폼 개발 서버 가동!!`);
+        console.log(`👉 http://localhost:${PORT}`);
+        console.log(`========================================`);
+    });
+}
+
+module.exports = app;
